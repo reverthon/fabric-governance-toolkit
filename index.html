@@ -302,7 +302,8 @@ pre,.scroll{overflow-x:auto}
 .code{position:relative;background:var(--code-bg);border:1px solid var(--code-bg)}
 .code pre{margin:0;padding:18px 18px 18px;font:13px/1.65 var(--mono);color:var(--code-ink)}
 .code-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 8px 6px 18px;border-bottom:1px solid #22302B;font-size:13px;color:#A9B8B2}
-.code-bar a{color:#7FD1AE}
+.code-bar a{color:#7FD1AE;white-space:nowrap}
+@media(max-width:600px){.code-bar{padding:8px 8px 8px 14px}.code-bar .ts{display:none}}
 .code-bar button{min-height:36px;padding:0 14px;font-size:13px;background:transparent;color:#D6E2DD;border:1px solid #2F3D39;cursor:pointer}
 .code-bar button:hover{border-color:#7FD1AE;color:#7FD1AE}
 @media(max-width:760px){.mod summary{grid-template-columns:minmax(0,1fr) 36px}.mod summary .d{grid-column:1/-1;grid-row:2}.mod .body{grid-template-columns:minmax(0,1fr)}}
@@ -674,7 +675,7 @@ falhas = janela.groupby("Item name")["Status"].apply(lambda s: (s == "Failure").
 $('mods').innerHTML = MODS.map((m, i) =>
   '<details class="mod"' + (i === 0 ? ' open' : '') + '><summary><span class="t"><strong>' + esc(m.n) + '</strong><span class="f">' + esc(m.f) + '</span></span><span class="d">' + esc(m.d) + '</span><span class="pm" aria-hidden="true"></span></summary>' +
   '<div class="body"><div class="kv"><div><h3>Tipo</h3><p>' + esc(m.tipo) + '</p></div><div><h3>Entrada</h3><p>' + esc(m.in) + '</p></div><div><h3>Saída</h3><p>' + esc(m.out) + '</p></div></div>' +
-  '<div class="code"><div class="code-bar"><span>Trecho resumido. <a href="https://github.com/reverthon/fabric-governance-toolkit/blob/main/' + m.p + '">Código completo no GitHub ↗</a></span><button type="button" data-mod="' + i + '">Copiar</button></div><pre>' + esc(m.code) + '</pre></div></div></details>').join('');
+  '<div class="code"><div class="code-bar"><span><span class="ts">Trecho resumido. </span><a href="https://github.com/reverthon/fabric-governance-toolkit/blob/main/' + m.p + '">Código completo no GitHub ↗</a></span><button type="button" data-mod="' + i + '">Copiar</button></div><pre>' + esc(m.code) + '</pre></div></div></details>').join('');
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-mod],[data-copy]');
   if (!b) return;
