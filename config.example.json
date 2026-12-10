@@ -1,0 +1,9 @@
+{
+  "capacityId": "00000000-0000-0000-0000-000000000000",
+  "diasObsoleto": 90,
+  "diasCritico": 180,
+  "maxAcessosBaixoUso": 3,
+  "diasLogAtividades": 30,
+  "quedaMaximaPermitida": 0.05,
+  "timezone": "America/Sao_Paulo"
+}
