@@ -212,7 +212,7 @@ pre,.scroll{overflow-x:auto}
 <section class="band" id="diagnostico">
   <div class="wrap">
     <h2>Do pico ao pedido de ajuste, em quatro passos</h2>
-    <p class="lead">Quando muitos relatórios dividem a mesma capacidade, um único modelo pesado deixa todo mundo lento. O método do kit parte do export do Capacity Metrics, encontra o momento crítico e chega a uma recomendação que o dono do modelo consegue entender.</p>
+    <p class="lead">Quando muitos relatórios dividem a mesma capacidade, um único modelo pesado afeta o desempenho de todos que usam a capacidade. O método do kit parte da exportação do Capacity Metrics, encontra o momento crítico e chega a uma recomendação que o dono do modelo consegue entender.</p>
     <div class="ctx">
       <p>Analisando a faixa das <b id="ctxH"></b> com <b id="ctxV"></b> de uso</p>
       <div class="stepper">
@@ -744,7 +744,7 @@ foreach ($fl in (Get-AdminFlow | Where-Object Enabled)) {
         DatasetId = Extrair-Id $def 'datasetid'
     }
 }` },
-  { n: 'Diagnóstico de pico', f: 'diagnostico_cu.py', p: 'diagnostico/diagnostico_cu.py', d: 'A hora e o item que explicam um pico, a partir do export do Capacity Metrics.', tipo: 'Python com pandas', in: 'Export do Capacity Metrics e, se houver, o relatório do Best Practice Analyzer.', out: 'Minuto crítico, ranking de itens e usuários, taxa de falha e participação no total.', code:
+  { n: 'Diagnóstico de pico', f: 'diagnostico_cu.py', p: 'diagnostico/diagnostico_cu.py', d: 'A hora e o item que explicam um pico, a partir da exportação do Capacity Metrics.', tipo: 'Python com pandas', in: 'Exportação do Capacity Metrics e, se houver, o relatório do Best Practice Analyzer.', out: 'Minuto crítico, ranking de itens e usuários, taxa de falha e participação no total.', code:
 `df = pd.read_excel(arquivo_export)
 df["Minuto"] = pd.to_datetime(df["Start"]).dt.floor("min")
 
