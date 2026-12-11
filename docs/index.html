@@ -199,7 +199,12 @@ pre,.scroll{overflow-x:auto}
 .share .tr{height:6px;background:var(--track)}
 .share .tr i{display:block;height:6px}
 .share .pc{font-family:var(--mono);text-align:right}
-.msg{margin-top:20px;border:1px solid var(--line);background:var(--panel);padding:20px 22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start}
+.msg{margin-top:20px;border:1px solid var(--line);background:var(--panel);padding:18px 22px 22px}
+.msg-head{display:flex;justify-content:space-between;align-items:center;gap:10px 16px;flex-wrap:wrap;padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid var(--line)}
+.msg-head h3{margin:0!important}
+.btn-sm{min-height:40px;padding:0 14px;font-size:14px;gap:8px}
+.btn-sm svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn-sm:hover{border-color:var(--green);color:var(--green)}
 .more{margin:16px 0 0;text-align:left;font-size:15px}
 .more a{font-weight:600}
 .msg h3{margin:0 0 8px;font-size:15px;color:var(--mute);font-weight:600}
@@ -207,7 +212,7 @@ pre,.scroll{overflow-x:auto}
 @media(max-width:1000px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.step:nth-child(2){border-right:0}.step:nth-child(-n+2){border-bottom:1px solid var(--line)}}
 @media(max-width:900px){.ctx{position:static}}
 @media(max-width:600px){.ctx{padding:12px}.ctx .stepper{width:100%}}
-@media(max-width:600px){.steps{grid-template-columns:minmax(0,1fr)}.step{border-right:0;border-bottom:1px solid var(--line)}.msg{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.steps{grid-template-columns:minmax(0,1fr)}.step{border-right:0;border-bottom:1px solid var(--line)}.msg{padding:16px 16px 18px}.msg-head .btn-sm{min-height:44px}}
 </style>
 <section class="band" id="diagnostico">
   <div class="wrap">
@@ -229,8 +234,11 @@ pre,.scroll{overflow-x:auto}
       <div class="step"><h3>4. Recomendar</h3><p id="s4"></p></div>
     </div>
     <div class="msg">
-      <div><h3>Mensagem sugerida para o dono do modelo</h3><p id="msg"></p></div>
-      <button class="btn" type="button" id="copyMsg">Copiar</button>
+      <div class="msg-head">
+        <h3>Mensagem sugerida para o dono do modelo</h3>
+        <button class="btn btn-sm" type="button" id="copyMsg"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="lbl">Copiar mensagem</span></button>
+      </div>
+      <p id="msg"></p>
     </div>
     <p class="more"><a href="https://github.com/reverthon/fabric-governance-toolkit/blob/main/diagnostico/exemplo/relatorio_exemplo.md">Veja um relatório completo gerado pelo script, com dados fictícios ↗</a></p>
   </div>
@@ -573,9 +581,11 @@ python diagnostico_cu.py exemplo/export_sintetico.csv</pre>
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const copy = async (text, btn) => {
-  try { await navigator.clipboard.writeText(text); btn.textContent = 'Copiado'; }
-  catch (e) { btn.textContent = 'Selecione e copie'; }
-  setTimeout(() => { btn.textContent = 'Copiar'; }, 1800);
+  const alvo = btn.querySelector('.lbl') || btn;
+  const original = alvo.textContent;
+  try { await navigator.clipboard.writeText(text); alvo.textContent = 'Copiado'; }
+  catch (e) { alvo.textContent = 'Selecione e copie'; }
+  setTimeout(() => { alvo.textContent = original; }, 1800);
 };
 
 /* ---------- dados sintéticos do diagnóstico ---------- */
