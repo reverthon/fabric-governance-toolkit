@@ -125,7 +125,7 @@ def diagnosticar(df: pd.DataFrame, top: int) -> str:
 
 
 def main() -> None:
-    p = argparse.ArgumentParser(description="Diagnóstico de pico a partir do export do Capacity Metrics.")
+    p = argparse.ArgumentParser(description="Diagnóstico de pico a partir da exportação do Capacity Metrics.")
     p.add_argument("export", type=Path, help="Arquivo .xlsx ou .csv exportado do Capacity Metrics")
     p.add_argument("--top", type=int, default=5, help="Quantidade de itens nos rankings (padrão 5)")
     p.add_argument("--saida", type=Path, default=Path("relatorio_diagnostico.md"), help="Arquivo Markdown de saída")
