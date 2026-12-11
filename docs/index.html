@@ -200,6 +200,8 @@ pre,.scroll{overflow-x:auto}
 .share .tr i{display:block;height:6px}
 .share .pc{font-family:var(--mono);text-align:right}
 .msg{margin-top:20px;border:1px solid var(--line);background:var(--panel);padding:20px 22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start}
+.more{margin:16px 0 0;text-align:left;font-size:15px}
+.more a{font-weight:600}
 .msg h3{margin:0 0 8px;font-size:15px;color:var(--mute);font-weight:600}
 .msg p{margin:0;white-space:pre-line;font-size:15px;max-width:80ch}
 @media(max-width:1000px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.step:nth-child(2){border-right:0}.step:nth-child(-n+2){border-bottom:1px solid var(--line)}}
@@ -230,6 +232,7 @@ pre,.scroll{overflow-x:auto}
       <div><h3>Mensagem sugerida para o dono do modelo</h3><p id="msg"></p></div>
       <button class="btn" type="button" id="copyMsg">Copiar</button>
     </div>
+    <p class="more"><a href="https://github.com/reverthon/fabric-governance-toolkit/blob/main/diagnostico/exemplo/relatorio_exemplo.md">Veja um relatório completo gerado pelo script, com dados fictícios ↗</a></p>
   </div>
 </section>
 
@@ -295,7 +298,56 @@ pre,.scroll{overflow-x:auto}
 .mod summary:hover .pm,.fm-head:hover .pm{border-color:var(--green);background:var(--tint)}
 .mod[open] summary .pm::before{content:"−"}
 .mod:not([open]) summary .pm::before{content:"+"}
-.mod .body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:24px;padding:20px 20px 22px;border-top:1px solid var(--line)}
+.mod .body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:28px;padding:20px 20px 22px;border-top:1px solid var(--line)}
+.view{min-width:0}
+.tabs{display:flex;border-bottom:1px solid var(--line2);margin-bottom:14px}
+.tabs button{min-height:44px;padding:0 16px;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;cursor:pointer;font-size:14px;font-weight:600;color:var(--mute)}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--green)}
+.out-cap{font-size:13px;color:var(--mute);margin:10px 0 0;text-align:left}
+.xl{background:#fff;border:1px solid #C6C6C6;color:#202020;font:12px/1.35 'Segoe UI',Calibri,Arial,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.xl-title{display:flex;align-items:center;gap:8px;background:#F3F3F3;border-bottom:1px solid #D6D6D6;padding:7px 10px;color:#3B3B3B;overflow:hidden;white-space:nowrap}
+.xl-ico{flex:none;width:16px;height:16px;border-radius:2px;background:#107C41;color:#fff;font:700 10px/16px 'Segoe UI',Arial,sans-serif;text-align:center}
+.xl-fx{display:flex;border-bottom:1px solid #D6D6D6;white-space:nowrap;overflow:hidden}
+.xl-fx span{padding:4px 8px}
+.xl-fx span:first-child{flex:none;width:56px;border-right:1px solid #D6D6D6;color:#555}
+.xl-fx i{font-style:italic;color:#777;padding:4px 8px;border-right:1px solid #D6D6D6}
+.xl-grid,.lk-grid{overflow-x:auto}
+.xl table,.lk table{border-collapse:collapse;white-space:nowrap}
+.xl th,.xl td{border:1px solid #E2E2E2;padding:3px 9px;text-align:left;font-weight:400}
+.xl thead th{background:#F3F3F3;color:#5A5A5A;text-align:center;font-size:11px;padding:2px 9px}
+.xl .rn{background:#F3F3F3;color:#5A5A5A;text-align:center;min-width:30px;font-size:11px}
+.xl tr.hd td{background:#4472C4;color:#fff;font-weight:600;border-color:#3A63AE}
+.xl tr.hd td span{display:inline-block;margin-left:8px;width:13px;height:13px;border:1px solid #C9D5EE;background:#fff;color:#444;font-size:8px;line-height:12px;text-align:center;vertical-align:-2px}
+.xl tr.b td{background:#D9E1F2}
+.xl td.n{text-align:right}
+.xl td.cut{max-width:96px;overflow:hidden}
+.xl tr.e td{height:19px}
+.xl-tabs{display:flex;align-items:stretch;gap:2px;background:#F3F3F3;border-top:1px solid #D6D6D6;padding:0 6px;color:#555;white-space:nowrap;overflow:hidden}
+.xl-tabs b{padding:5px 14px;background:#fff;border-bottom:2px solid #107C41;color:#107C41;font-weight:600}
+.xl-tabs span{padding:5px 8px}
+.lk{background:#fff;border:1px solid #D1D1D1;color:#242424;font:12px/1.35 'Segoe UI',Arial,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.lk-top{display:flex;justify-content:space-between;align-items:center;gap:6px 16px;flex-wrap:wrap;padding:9px 12px;border-bottom:1px solid #E0E0E0}
+.lk-top b{font-weight:600;font-size:13px}
+.lk-top span{color:#616161}
+.lk table{width:100%}
+.lk th{background:#FAFAFA;font-weight:600;text-align:left;padding:8px 12px;border-bottom:1px solid #E0E0E0;border-right:1px solid #F0F0F0}
+.lk th small{display:inline-block;margin-right:6px;font:600 9px/1 'Segoe UI',Arial,sans-serif;color:#616161;border:1px solid #C7C7C7;border-radius:2px;padding:2px 3px;vertical-align:1px}
+.lk td{padding:7px 12px;border-bottom:1px solid #F0F0F0;border-right:1px solid #F7F7F7}
+.lk td.n{text-align:right;font-variant-numeric:tabular-nums}
+.lk-foot{padding:7px 12px;color:#616161;border-top:1px solid #E0E0E0}
+.wt{background:#0C0C0C;color:#CCCCCC;border:1px solid #2B2B2B;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.wt-bar{display:flex;align-items:flex-end;background:#202020;height:38px;padding-left:8px;font:12px 'Segoe UI',Arial,sans-serif;color:#F2F2F2}
+.wt-tab{display:flex;align-items:center;gap:8px;background:#0C0C0C;height:30px;padding:0 12px;border-radius:6px 6px 0 0;white-space:nowrap}
+.wt-tab i{font:700 9px/14px Consolas,monospace;font-style:normal;background:#012456;color:#fff;width:16px;height:14px;text-align:center;border-radius:2px}
+.wt-tab span{color:#9D9D9D;margin-left:6px}
+.wt-plus{padding:0 12px 7px;color:#9D9D9D}
+.wt-ctl{margin-left:auto;align-self:stretch;display:flex;align-items:center}
+.wt-ctl span{width:42px;text-align:center;color:#C8C8C8;font-size:13px}
+.wt pre{margin:0;padding:12px 16px 16px;overflow-x:auto;white-space:pre;font:12px/1.55 'Cascadia Mono','Cascadia Code',Consolas,var(--mono);color:#CCCCCC;max-height:360px}
+.wt .cm{color:#F9F1A5}
+.wt .dim{color:#767676}
+@media(max-width:600px){.wt-ctl span{width:30px}.wt-tab span{display:none}}
 .kv{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;font-size:15px;align-content:start}
 .kv h3{margin:0 0 2px;font-size:13px;color:var(--mute);font-weight:600}
 .kv p{margin:0;text-align:left;hyphens:none}
@@ -394,6 +446,10 @@ pre,.scroll{overflow-x:auto}
 .use ul,.use ol{margin:0;padding-left:20px;color:var(--soft)}
 .use li{margin-bottom:10px}
 @media(max-width:860px){.use{grid-template-columns:minmax(0,1fr)}}
+.try{margin-top:44px}
+.try-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 24px;flex-wrap:wrap;margin-bottom:14px}
+.try-head h3{margin:0 0 6px;font-size:20px;font-weight:600}
+.try-head p{margin:0;color:var(--soft);max-width:62ch}
 </style>
 <section class="band" id="como-usar">
   <div class="wrap">
@@ -424,6 +480,35 @@ pre,.scroll{overflow-x:auto}
   "timezone": "America/Sao_Paulo"
 }</pre></div>
       </div>
+    </div>
+    <div class="try">
+      <div class="try-head">
+        <div><h3>Teste em 1 minuto</h3><p>Roda o diagnóstico de pico com dados fictícios. Não precisa de acesso a nenhum ambiente Power BI, só de Git e Python.</p></div>
+        <button class="btn" type="button" data-copy="tryCmd">Copiar comandos</button>
+      </div>
+      <div class="wt"><div class="wt-bar" aria-hidden="true"><div class="wt-tab"><i>&gt;_</i>Windows PowerShell<span>✕</span></div><span class="wt-plus">+ ⌄</span><div class="wt-ctl"><span>─</span><span>☐</span><span>✕</span></div></div><pre>PS C:\projetos&gt; <span class="cm">git</span> clone https://github.com/reverthon/fabric-governance-toolkit
+Cloning into 'fabric-governance-toolkit'...
+PS C:\projetos&gt; <span class="cm">cd</span> fabric-governance-toolkit/diagnostico
+PS C:\projetos\fabric-governance-toolkit\diagnostico&gt; <span class="cm">pip</span> install -r requirements.txt
+<span class="dim">...</span>
+Successfully installed openpyxl-3.1.5 pandas-2.2.3 tabulate-0.9.0
+PS C:\projetos\fabric-governance-toolkit\diagnostico&gt; <span class="cm">python</span> exemplo/gerar_export_sintetico.py
+3941 operações fictícias gravadas em C:\projetos\fabric-governance-toolkit\diagnostico\exemplo\export_sintetico.csv
+PS C:\projetos\fabric-governance-toolkit\diagnostico&gt; <span class="cm">python</span> diagnostico_cu.py exemplo/export_sintetico.csv
+# Diagnóstico de pico de consumo
+
+Janela analisada de 15/01/2026 09:00 a 15/01/2026 17:59, com 3.941 operações.
+<span class="dim">...</span>
+O item principal é **modelo_vendas_regional**, com 94,4% do consumo do minuto.
+<span class="dim">...</span>
+
+Relatório salvo em relatorio_diagnostico.md
+PS C:\projetos\fabric-governance-toolkit\diagnostico&gt; </pre></div>
+      <pre id="tryCmd" hidden>git clone https://github.com/reverthon/fabric-governance-toolkit
+cd fabric-governance-toolkit/diagnostico
+pip install -r requirements.txt
+python exemplo/gerar_export_sintetico.py
+python diagnostico_cu.py exemplo/export_sintetico.csv</pre>
     </div>
   </div>
 </section>
@@ -672,10 +757,80 @@ ranking = (janela.groupby("Item name")["Total CU (s)"].sum()
 participacao = ranking / ranking.sum() * 100
 falhas = janela.groupby("Item name")["Status"].apply(lambda s: (s == "Failure").mean())` }
 ];
+
+const EX = {
+  inventario_diario: { k: 'lk', titulo: 'historico_relatorios', sub: 'Tabela Delta no lakehouse',
+    cols: [['date','Data'],['123','TotalReportsProducao'],['123','TotalReportsPaginados'],['123','TotalReportsComPessoais'],['123','TotalWorkspacesProducao'],['123','TotalWorkspacesPessoais']],
+    rows: [['2026-01-12',1388,57,5102,101,6812],['2026-01-13',1394,57,5118,101,6825],['2026-01-14',1401,58,5131,102,6839],['2026-01-15',1412,58,5150,104,6851]],
+    nota: 'Uma linha por dia. Rodar de novo no mesmo dia atualiza a linha.' },
+  itens_obsoletos: { k: 'lk', titulo: 'itens_obsoletos_atual', sub: 'Tabela Delta no lakehouse',
+    cols: [['abc','Nome'],['abc','Workspace'],['abc','Tipo'],['date','UltimaAtualizacao'],['123','DiasSemAtualizacao'],['abc','ResponsavelModelo']],
+    rows: [['rel_metas_2024','Comercial','PowerBIReport','2025-03-02',319,'ana.souza@exemplo.com'],['painel_frota_legado','Logística','PowerBIReport','2025-05-19',241,'bruno.lima@exemplo.com'],['extrato_mensal','Financeiro','PaginatedReport','2025-06-30',199,'Paginado, sem modelo'],['indicadores_rh_v2','Pessoas','PowerBIReport','2025-09-08',129,'carla.rocha@exemplo.com']],
+    nota: 'Ordenada pelos itens parados há mais tempo.' },
+  'baixo_uso.ps1': { k: 'xl', arquivo: 'Relatorios_baixo_uso_20260115_0930.xlsx', aba: 'Relatorios',
+    cols: ['Relatorio','Workspace','Tipo','Acessos_30d','Usuarios_30d','UltimoAcesso','AtualizacaoAutomatica','Agenda'],
+    num: [3,4], cut: [],
+    rows: [['rel_metas_2024','Comercial','PowerBIReport',0,0,'','Sim','Monday, Tuesday, Wednesday, Thursday, Friday | 06:00'],['painel_estoque_antigo','Suprimentos','PowerBIReport',1,1,'22/12/2025 08:41','Sim','Monday, Wednesday, Friday | 05:00, 09:00, 13:00, 17:00'],['extrato_mensal','Financeiro','PaginatedReport',2,2,'09/01/2026 10:12','Não se aplica',''],['dash_campanha_natal','Marketing','PowerBIReport',3,2,'14/01/2026 16:05','Não','']] },
+  'refresh_ocultos.ps1': { k: 'xl', arquivo: 'Fluxos_refresh_20260115_1012.xlsx', aba: 'Fluxos',
+    cols: ['Fluxo','Ambiente','Gatilho','WorkspaceId','DatasetId','LinkFluxo'],
+    num: [], cut: [1,3,4,5],
+    rows: [['Atualiza estoque a cada 10 min','Default-3f2a9c71-58e4-4d0b-9a6e-1c2b7d8e9f00','Agendado (Minute a cada 10)','7c41e0d2-8b3a-4f6e-a1d9-2e5c6b7a8f90','a19b5c3e-4d2f-4e8a-b7c6-9d0e1f2a3b4c','https://make.powerautomate.com/environments/Default-3f2a9c71'],['Refresh após carga do ERP','Default-3f2a9c71-58e4-4d0b-9a6e-1c2b7d8e9f00','Request','7c41e0d2-8b3a-4f6e-a1d9-2e5c6b7a8f90','5e8d22f1-6a7b-4c8d-9e0f-1a2b3c4d5e6f','https://make.powerautomate.com/environments/Default-3f2a9c71'],['Atualizar painel comercial','Vendas-Producao-8e2d4c1a-0f9b-4a3e-b6d7-5c8f1e2a9b30','Agendado (Hour a cada 1)','0b9f6a77-3c2d-4e1f-8a9b-7c6d5e4f3a2b','c3d4e5f6-a7b8-4c9d-8e0f-1a2b3c4d5e6f','https://make.powerautomate.com/environments/Vendas-Producao']] },
+  'diagnostico_cu.py': { k: 'wt', cmd: 'diagnostico_cu.py exemplo/export_sintetico.csv',
+    saida: ['# Diagnóstico de pico de consumo','','Janela analisada de 15/01/2026 09:00 a 15/01/2026 17:59, com 3.941 operações.','','## 1. Momento mais crítico','','O minuto de maior consumo foi **15/01 14:01**, com 2.232 segundos de CU.','','## 2. Itens que mais consumiram nesse minuto','','| Item name              | CU (s)   |   Operações | Falhas %   | % do total   |','|:-----------------------|:---------|------------:|:-----------|:-------------|','| modelo_vendas_regional | 2.106,2  |          15 | 20,0       | 94,4         |','| rel_operacoes_campo    | 55,1     |           2 | 0,0        | 2,5          |','| modelo_atendimento_sla | 30,4     |           1 | 0,0        | 1,4          |','','O item principal é **modelo_vendas_regional**, com 94,4% do consumo do minuto.','20% das operações dele falharam nesse minuto, o que costuma indicar consultas pesadas demais para o modelo.','','Relatório salvo em relatorio_diagnostico.md'] }
+};
+const colLetter = (i) => String.fromCharCode(65 + i);
+const fmtCell = (v) => esc(v === '' ? '' : v);
+const xlHTML = (x) => {
+  const nc = x.cols.length;
+  const linhaDados = (r, ri) => '<tr' + (ri % 2 === 0 ? ' class="b"' : '') + '><td class="rn">' + (ri + 2) + '</td>' + r.map((v, ci) => '<td class="' + (x.num.includes(ci) ? 'n' : '') + (x.cut.includes(ci) ? ' cut' : '') + '">' + fmtCell(v) + '</td>').join('') + '</tr>';
+  const vazias = [0, 1].map((k) => '<tr class="e"><td class="rn">' + (x.rows.length + 2 + k) + '</td>' + '<td></td>'.repeat(nc) + '</tr>').join('');
+  return '<div class="xl" role="img" aria-label="Exemplo da planilha ' + esc(x.arquivo) + '">' +
+    '<div class="xl-title"><span class="xl-ico" aria-hidden="true">X</span>' + esc(x.arquivo) + '</div>' +
+    '<div class="xl-fx" aria-hidden="true"><span>A2</span><i>fx</i><span>' + esc(x.rows[0][0]) + '</span></div>' +
+    '<div class="xl-grid"><table><thead><tr><th></th>' + x.cols.map((c, i) => '<th>' + colLetter(i) + '</th>').join('') + '</tr></thead><tbody>' +
+    '<tr class="hd"><td class="rn">1</td>' + x.cols.map((c) => '<td>' + esc(c) + '<span aria-hidden="true">▼</span></td>').join('') + '</tr>' +
+    x.rows.map(linhaDados).join('') + vazias + '</tbody></table></div>' +
+    '<div class="xl-tabs" aria-hidden="true"><b>' + esc(x.aba) + '</b><span>+</span></div></div>';
+};
+const lkHTML = (x) => '<div class="lk" role="img" aria-label="Exemplo da tabela ' + esc(x.titulo) + '">' +
+  '<div class="lk-top"><b>' + esc(x.titulo) + '</b><span>' + esc(x.sub) + '</span></div>' +
+  '<div class="lk-grid"><table><thead><tr>' + x.cols.map(([t, c]) => '<th><small>' + t + '</small>' + esc(c) + '</th>').join('') + '</tr></thead><tbody>' +
+  x.rows.map((r) => '<tr>' + r.map((v, i) => '<td' + (x.cols[i][0] === '123' ? ' class="n"' : '') + '>' + fmtCell(v) + '</td>').join('') + '</tr>').join('') +
+  '</tbody></table></div><div class="lk-foot">' + x.rows.length + ' linhas · ' + esc(x.nota) + '</div></div>';
+const WT_BAR = '<div class="wt-bar" aria-hidden="true"><div class="wt-tab"><i>&gt;_</i>Windows PowerShell<span>✕</span></div><span class="wt-plus">+ ⌄</span><div class="wt-ctl"><span>─</span><span>☐</span><span>✕</span></div></div>';
+const wtHTML = (x) => {
+  const prompt = 'PS C:\\projetos\\fabric-governance-toolkit\\diagnostico&gt; ';
+  return '<div class="wt" role="img" aria-label="Exemplo da saída do script no terminal">' + WT_BAR +
+    '<pre>' + prompt + '<span class="cm">python</span> ' + esc(x.cmd) + '\n' + x.saida.map(esc).join('\n') + '\n' + prompt + '</pre></div>';
+};
+const exHTML = (f) => { const x = EX[f]; if (!x) return ''; return x.k === 'xl' ? xlHTML(x) : (x.k === 'lk' ? lkHTML(x) : wtHTML(x)); };
 $('mods').innerHTML = MODS.map((m, i) =>
   '<details class="mod"' + (i === 0 ? ' open' : '') + '><summary><span class="t"><strong>' + esc(m.n) + '</strong><span class="f">' + esc(m.f) + '</span></span><span class="d">' + esc(m.d) + '</span><span class="pm" aria-hidden="true"></span></summary>' +
   '<div class="body"><div class="kv"><div><h3>Tipo</h3><p>' + esc(m.tipo) + '</p></div><div><h3>Entrada</h3><p>' + esc(m.in) + '</p></div><div><h3>Saída</h3><p>' + esc(m.out) + '</p></div></div>' +
-  '<div class="code"><div class="code-bar"><span><span class="ts">Trecho resumido. </span><a href="https://github.com/reverthon/fabric-governance-toolkit/blob/main/' + m.p + '">Código completo no GitHub ↗</a></span><button type="button" data-mod="' + i + '">Copiar</button></div><pre>' + esc(m.code) + '</pre></div></div></details>').join('');
+  '<div class="view"><div class="tabs" role="tablist" aria-label="' + esc(m.n) + '">' +
+    '<button type="button" role="tab" id="tb-r' + i + '" aria-controls="pn-r' + i + '" aria-selected="true" tabindex="0">Resultado de exemplo</button>' +
+    '<button type="button" role="tab" id="tb-c' + i + '" aria-controls="pn-c' + i + '" aria-selected="false" tabindex="-1">Código</button></div>' +
+    '<div class="panel" role="tabpanel" id="pn-r' + i + '" aria-labelledby="tb-r' + i + '">' + exHTML(m.f) + '<p class="out-cap">Dados fictícios, com as mesmas colunas que o módulo gera.</p></div>' +
+    '<div class="panel" role="tabpanel" id="pn-c' + i + '" aria-labelledby="tb-c' + i + '" hidden>' +
+    '<div class="code"><div class="code-bar"><span><span class="ts">Trecho resumido. </span><a href="https://github.com/reverthon/fabric-governance-toolkit/blob/main/' + m.p + '">Código completo no GitHub ↗</a></span><button type="button" data-mod="' + i + '">Copiar</button></div><pre>' + esc(m.code) + '</pre></div></div></div></div></details>').join('');
+const selTab = (tab, focus) => {
+  const list = tab.closest('[role=tablist]');
+  list.querySelectorAll('[role=tab]').forEach((t) => {
+    const on = t === tab;
+    t.setAttribute('aria-selected', String(on));
+    t.tabIndex = on ? 0 : -1;
+    document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+  });
+  if (focus) tab.focus();
+};
+$('mods').addEventListener('click', (e) => { const t = e.target.closest('[role=tab]'); if (t) selTab(t); });
+$('mods').addEventListener('keydown', (e) => {
+  const t = e.target.closest('[role=tab]');
+  if (!t || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
+  const tabs = [...t.closest('[role=tablist]').querySelectorAll('[role=tab]')];
+  const n = tabs[(tabs.indexOf(t) + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+  e.preventDefault(); selTab(n, true);
+});
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-mod],[data-copy]');
   if (!b) return;
