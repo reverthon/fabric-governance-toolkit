@@ -66,6 +66,7 @@ Comportamentos que mudam o resultado de qualquer levantamento. O kit já trata t
 - **Nenhuma API guarda o passado.** Série histórica só existe se alguém gravar desde o primeiro dia.
 - **Uma API que falha parece um ambiente que encolheu.** Se um erro vira lista vazia, o histórico registra uma queda falsa. Os notebooks param sem gravar quando a resposta vem incompleta ou quando o total cai mais que o limite configurado.
 - **O log de atividades tem memória curta.** Responde um dia por chamada e guarda cerca de 30 dias.
+- **Relatórios sem data parecem parados há 2 mil anos.** A API devolve `0001-01-01` quando não há data real de modificação. Sem tratamento, esses relatórios inflam a contagem de obsoletos. O kit descarta essas datas.
 - **Parado não quer dizer esquecido.** A data de modificação mede edição, não uso. Antes de desligar qualquer relatório, cruze com o log de acessos.
 
 ## Estrutura
@@ -126,6 +127,7 @@ Fabric administrator role, a lakehouse for the notebooks, PowerShell with `Micro
 - No API keeps history, so the kit records one row per day from the first run.
 - A failing API call can look like a shrinking environment; the notebooks stop without writing when a response is incomplete or the total drops beyond a set threshold.
 - The activity log returns one day per call and keeps about 30 days.
+- Reports without a real modification date come back as `0001-01-01`; the kit discards them instead of counting them as obsolete.
 - Not modified does not mean not used; always cross-check with the activity log before retiring a report.
 
 All sample data in this repository is synthetic. Licensed under [MIT](LICENSE).
