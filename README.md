@@ -23,7 +23,7 @@ Kit aberto de governança para Power BI e Microsoft Fabric. Ele ajuda a responde
 | [`notebooks/itens_obsoletos.ipynb`](notebooks/itens_obsoletos.ipynb) | Notebook PySpark (Fabric) | Relatórios sem modificação há 90 ou 180 dias, com o responsável pelo modelo |
 | [`powershell/baixo_uso.ps1`](powershell/baixo_uso.ps1) | PowerShell | Relatórios com poucos acessos e o modelo que continua atualizando por trás deles |
 | [`powershell/refresh_ocultos.ps1`](powershell/refresh_ocultos.ps1) | PowerShell | Fluxos do Power Automate que disparam refresh de modelos |
-| [`diagnostico/diagnostico_cu.py`](diagnostico/diagnostico_cu.py) | Python | O minuto e o item que explicam um pico, a partir do export do Capacity Metrics |
+| [`diagnostico/diagnostico_cu.py`](diagnostico/diagnostico_cu.py) | Python | O minuto e o item que explicam um pico, a partir da exportação do Capacity Metrics |
 
 ## Como funciona
 
