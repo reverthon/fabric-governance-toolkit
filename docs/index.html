@@ -435,7 +435,7 @@ pre,.scroll{overflow-x:auto}
       <article><h3>Nenhuma API guarda o passado</h3><p>Tudo o que as APIs devolvem é o estado de hoje. Série histórica só existe se alguém gravar desde o primeiro dia, por isso a coleta diária é a base do kit.</p></article>
       <article><h3>Uma API que falha parece um ambiente que encolheu</h3><p>Se um erro vira lista vazia, o histórico registra uma queda que nunca aconteceu. Os notebooks param a execução quando a resposta não vem completa e não gravam nada.</p></article>
       <article><h3>O log de atividades tem memória curta</h3><p>Ele responde um dia por chamada e guarda cerca de 30 dias. Para medir uso, os scripts percorrem dia a dia e avisam quando algum dia veio vazio.</p></article>
-      <article><h3>Escopo é decisão, não detalhe</h3><p>Contar o tenant inteiro ou uma capacidade específica muda todos os indicadores. No kit, a capacidade analisada é um parâmetro explícito e aparece no título do painel.</p></article>
+      <article><h3>Relatórios sem data parecem parados há 2 mil anos</h3><p>Quando um relatório não tem data real de modificação, a API devolve <code>0001-01-01</code>. Sem tratamento, ele entra na lista de obsoletos e infla a contagem. O kit descarta essas datas e mostra quantos itens ficaram sem data válida.</p></article>
     </div>
   </div>
 </section>
