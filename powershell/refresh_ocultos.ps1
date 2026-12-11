@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
   Encontra fluxos do Power Automate que disparam refresh de modelos do Power BI.
 
@@ -101,6 +101,7 @@ foreach ($fl in $alvo) {
 }
 
 New-Item -ItemType Directory -Force -Path $Saida | Out-Null
+$Saida = (Resolve-Path $Saida).Path
 $carimbo = Get-Date -Format 'yyyyMMdd_HHmm'
 $arquivo = Join-Path $Saida "Fluxos_refresh_$carimbo.xlsx"
 $achados | Export-Excel -Path $arquivo -AutoSize -FreezeTopRow -TableName Fluxos -WorksheetName Fluxos

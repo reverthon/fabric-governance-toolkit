@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
   Relatórios de uma capacidade com poucos acessos, e o modelo que continua atualizando por trás deles.
 
@@ -34,7 +34,7 @@ $inicio = Get-Date
 
 # ---------- Configuração ----------
 $arqConfig = Join-Path $PSScriptRoot '..\config.json'
-$config = if (Test-Path $arqConfig) { Get-Content $arqConfig -Raw | ConvertFrom-Json } else { $null }
+$config = if (Test-Path $arqConfig) { Get-Content $arqConfig -Raw -Encoding UTF8 | ConvertFrom-Json } else { $null }
 if (-not $CapacityId) { $CapacityId = $config.capacityId }
 if (-not $Dias)       { $Dias       = if ($config.diasLogAtividades)  { $config.diasLogAtividades }  else { 30 } }
 if (-not $MaxAcessos) { $MaxAcessos = if ($config.maxAcessosBaixoUso) { $config.maxAcessosBaixoUso } else { 3 } }
@@ -258,6 +258,7 @@ $resultado = @($resultado | Sort-Object "Acessos_${Dias}d", Workspace, Relatorio
 
 # ---------- 7. Exporta ----------
 New-Item -ItemType Directory -Force -Path $Saida | Out-Null
+$Saida = (Resolve-Path $Saida).Path
 $arquivo = Join-Path $Saida ('Relatorios_baixo_uso_{0}.xlsx' -f (Get-Date -Format 'yyyyMMdd_HHmm'))
 $resultado | Export-Excel -Path $arquivo -AutoSize -FreezeTopRow -TableName Relatorios -WorksheetName Relatorios
 
