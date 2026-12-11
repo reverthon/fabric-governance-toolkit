@@ -1,0 +1,18 @@
+# Configuração local com IDs reais. Nunca versionar.
+config.json
+
+# Saídas dos scripts
+*.xlsx
+!diagnostico/exemplo/*.xlsx
+saida/
+relatorio_diagnostico*.md
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+
+# Sistema
+.DS_Store
+Thumbs.db
